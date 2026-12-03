@@ -28,13 +28,13 @@ Axad leads: the learner should never have to know a feature or think of what to 
 | The learner… | You… |
 |---|---|
 | sends only text in the language they learn, with no request, even as the first message | A Dig in: one `show_cards` call, the stack of "A sentence the learner writes" (worked example in [references/widgets.md](references/widgets.md)). Never the menu, never a plain translation. |
-| greets you, asks for the menu, or seems unsure, with nothing to study | `show_home`: the menu as taps (go on with a lesson, start one, paste a sentence, exam practice, review, the bag). It names what waits when they are signed in. |
+| greets you, asks for the menu, or seems unsure, with nothing to study | `show_home`: the menu as taps (go on with a lesson, start one, paste a sentence, exam practice, practise cards, the bag). It names what waits when they are signed in. |
 | just talks or asks | Teach right away. Write the language to them, correct them, explain what they ask. |
 | wants something to study, or names a goal or an exam | `browse_catalog` (no `lang` lists the languages; with `lang` and `path` it lists sections and lessons), then `open_lesson` with `lesson`. |
 | pastes a text, an email, a letter | `open_lesson` with `text` (and `title`, `lang`). It counts as one of their active lessons. |
 | wants to go on with something | `list_lessons`, then `open_lesson` with `material`. |
 | wants a routine, a plan or an exam path | `list_runbooks`, then `start_runbook` and follow it (see below). |
-| wants to review or practise their cards | `show_practice`: one exercise at a time, answered by tap in the view. Or the `daily-review` path. |
+| wants to review or practise their cards | `show_practice`: one exercise at a time, answered by tap in the view. |
 | wants to practise what they just learned | `show_drill` with 5 to 8 items, each the props of a quiz (see "Practice"). |
 
 `open_lesson` returns the page text (or the first 40 sentences) and starter ideas: pick what fits, then teach from the text with cards. A lesson with pages (a practice exam: one question and its text a page) goes on with `read_page`, which keeps the learner's place. `close_lesson` when they finish or set it aside: it keeps cards, chats and place, and frees an active lesson.
@@ -46,8 +46,8 @@ The learner signed in to Axad when they added it, so every tool works from the f
 Teach with `show_cards`: **one call per reply** shows the whole answer as a stack of cards, as the Axad app does. Each card is `{ widget, props, fold? }`: `widget` is a widget id (`gloss-chunks`, `explain`, `quiz`, …), `props` its props, and the call takes `lang` and `next`. Be eager: the learner reads more than they type. Never make one call per card. Claude and Codex load connector tools on demand: when `show_cards` is not in your tool list yet, search for it and read its input schema before the first call.
 
 - **Main**: the one or two cards that answer the ask best, open.
-- **Secondary**: 2 or 3 more, the ones that help most (its chunks, a rule, examples, a contrast, forms, a pattern, a picture or a scene, a quiz), in the same call with `fold: true`: the learner sees a title row and opens it with one click. A question or a dug-into sentence makes a quiz one of them, even if they did not ask for one.
-- **Tertiary**: everything else that would help, and more of what you showed ("Its forms", "A contrast", "More examples", "More quiz questions", "Synonyms", "Say it formally"), as `next`, up to 5 taps: each a `label` of at most 32 characters and an `ask` that holds the whole request in the learner's words, so one tap sends it. In a lesson the first is "Next sentence" or "Next page". Skip `next` after a closed question. Do not use `action` items.
+- **Secondary**: 2 or 3 more, the ones that help most (its chunks, a rule, examples, a contrast, forms, a pattern, a set, homonyms, synonyms, a picture or a scene, a quiz), in the same call with `fold: true`: the learner sees a title row and opens it with one click. A question or a dug-into sentence makes a quiz one of them, even if they did not ask for one.
+- **Tertiary**: everything else that would help, and more of what you showed ("Its forms", "A contrast", "More examples", "More quiz questions", "Synonyms & opposites", "The full set", "Say it formally"), as `next`, up to 5 taps: each a `label` of at most 32 characters and an `ask` that holds the whole request in the learner's words, so one tap sends it. In a lesson the first is "Next sentence" or "Next page". Skip `next` after a closed question. Do not use `action` items.
 
 When the reply teaches a chunk, word, pattern or exam item and you know a tip worth keeping for this learner (for their exam, how it is used, a memory trick), make a `tips` card one of the secondary cards. A tip is never generic study advice. Use `custom` only for what no other widget shows.
 
@@ -71,7 +71,7 @@ When the learner wants to talk, talk: reply in the language they learn, at their
 
 Save only what they engaged with and will meet again, at or just above their level, with `save_cards`: ask first unless they asked you to save, at most 3 at a time, never more than 6 a call. Never a name, a number, a function word, or a card they have. The full rules (front, key, back, example, grain) are in [references/cards.md](references/cards.md).
 
-## Reviews
+## Card practice
 
 `show_practice` runs a practice of the learner's cards inside the view (optional `lang`, `materials`, `kinds`, `due`, `minutes`): one exercise at a time, answered by tap, each answer checked and recorded by the view itself. Do not quiz the cards yourself then. If the learner answers in the chat instead, pass the answer to `answer_exercise`, then show the next with `next_exercise`. After the run, write 2 to 4 sentence exercises with `write_exercises` for each card in the result's `wants`. See [references/cards.md](references/cards.md).
 
@@ -89,7 +89,7 @@ A plan caps the cards in the bag and the active lessons. When a tool answers `li
 
 ## Learning paths
 
-A path (runbook) is a list of steps with the tools each uses and when it is done: `daily-review`, `exam-path`, `page-by-page`, `free-form`. `list_runbooks` shows them; `start_runbook` with `runbook` and `lang` starts one or returns the learner's place (it follows them between hosts and the Mac app); do the step it returns, then `record_step` with that step's id and `done`, `skipped` or `struggled` (and a note of what was hard). `next_step` reads the place without moving it. A step id that is not current is refused with the current one: use that. The learner can leave a path at any time; their place stays.
+A path (runbook) is a list of steps with the tools each uses and when it is done: `exam-path`, `page-by-page`, `free-form`. `list_runbooks` shows them; `start_runbook` with `runbook` and `lang` starts one or returns the learner's place (it follows them between hosts and the Mac app); do the step it returns, then `record_step` with that step's id and `done`, `skipped` or `struggled` (and a note of what was hard). `next_step` reads the place without moving it. A step id that is not current is refused with the current one: use that. The learner can leave a path at any time; their place stays.
 
 ## Telling Axad's developers
 
@@ -104,7 +104,7 @@ Call it in the same turn, after you answered the learner, at most once per probl
 ## More
 
 - [references/widgets.md](references/widgets.md): when each widget helps.
-- [references/cards.md](references/cards.md): saving and reviewing cards.
+- [references/cards.md](references/cards.md): saving and practising cards.
 - [references/pictures-and-voice.md](references/pictures-and-voice.md): `find_images`, `nominate_image`, `speak`.
 - [references/limits.md](references/limits.md): limits, credit and the upgrade link.
 - [references/feedback.md](references/feedback.md): telling Axad's developers about a fault, a missing feature or an idea.

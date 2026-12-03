@@ -49,7 +49,7 @@ One part at a time, in the part's minutes, all questions in a row, no help; tell
 
 ## Weak spots
 
-From what went wrong, list at most 3 points. For each: teach it again from a new angle (a `contrast`, `pattern` or `explain` card), `search_bag` for related cards, and offer the missing ones with `save_cards`. Keep them alive with the `daily-review` path.
+From what went wrong, list at most 3 points. For each: teach it again from a new angle (a `contrast`, `pattern` or `explain` card), `search_bag` for related cards, and offer the missing ones with `save_cards`. Keep them alive with `show_practice`.
 
 ## What to say to someone who is afraid
 

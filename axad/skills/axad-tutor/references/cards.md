@@ -1,6 +1,6 @@
-# Cards: saving and reviewing
+# Cards: saving and practising
 
-The bag is the learner's own set of flash cards, reviewed on a schedule (FSRS) that Axad keeps. A bag of 50 cards the learner chose beats 500 they did not.
+The bag is the learner's own set of flash cards, practised on a schedule (FSRS) that Axad keeps. A bag of 50 cards the learner chose beats 500 they did not.
 
 ## What to save
 
@@ -52,20 +52,6 @@ A sentence is never a `phrase`: a whole sentence or clause with its verb is a `s
 
 The result lists `saved` (with `new`), `skipped` with the reason, and the `bag` count against its max. A full bag saves what fits and puts the rest in `skipped` as `limit_reached`: see [limits.md](limits.md).
 
-## Reviewing
+## Practising
 
-Call `show_practice` (optional `lang`, `materials`, `kinds`, `due` to take only the due cards, `minutes` up to 60): the view runs a practice of the cards, one exercise at a time, each answered by a tap (pick the meaning, pick what was heard, fill a gap, put chunks in order), and checks and records every answer itself; the learner never grades. You do none of the steps below then. If the learner answers in the chat instead, pass each answer to `answer_exercise` and show the next with `next_exercise`. The result's `wants` names cards ready to use in a sentence: after the run, write 2 to 4 new everyday sentences for each with `write_exercises` (cloze-type, cloze-choose, order-chunks, fix-the-error; never the card's own example), and fix and resend each draft it returns unmet, using its fixes. The steps below are for a review inside a lesson.
-
-1. `due_cards` (optional `lang`, `limit` up to 20, default 10): the cards due now, most overdue first, each with an example, and `due`, the total.
-2. One card at a time. Show the example sentence with the front hidden (a cloze `quiz` card in `show_cards`), or ask the meaning of the front; show a card's picture only when it has one. Never show the back before they answer.
-3. Say right or wrong in one line with the back and the example, then `review_card` with the grade:
-
-| Grade | The learner… |
-|---|---|
-| 1 forgot | could not recall it, or got it wrong |
-| 2 hard | got it after a hint or a long think, or half of it |
-| 3 good | got it |
-| 4 easy | got it at once, with no doubt |
-
-4. Cards graded 1 or 2 are worth a `shadow` line to hear and repeat, or a new example.
-5. At the end say how many were right and when the next ones are due (`review_card` returns `due` for each). Do not explain the scheduler.
+Call `show_practice` (optional `lang`, `materials`, `kinds`, `due` to take only the due cards, `minutes` up to 60): the view runs a practice of the cards, one exercise at a time, each answered by a tap (pick the meaning, pick what was heard, fill a gap, put chunks in order), and checks and records every answer itself; the learner never grades. If the learner answers in the chat instead, pass each answer to `answer_exercise` and show the next with `next_exercise`. The result's `wants` names cards ready to use in a sentence: after the run, write 2 to 4 new everyday sentences for each with `write_exercises` (cloze-type, cloze-choose, order-chunks, fix-the-error; never the card's own example), and fix and resend each draft it returns unmet, using its fixes.

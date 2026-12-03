@@ -4,7 +4,7 @@
 
 Pictures make the language visual, and every learner shares them: a picture shows a generic concept that every learner of every text can reuse (an apple, a train platform, a doctor's practice), never the details of one sentence.
 
-**When.** Only a concrete thing, action, place or everyday scene gets a picture: a chunk of a `gloss-chunks` card (`image` on the chunk), a line of an `examples` card (`image` on the item), a flash card (`image` of `save_cards`), a place or situation (a `scene` card), one word or chunk on its own (a `picture` card), an image block of a `custom` card. **Never** for grammar, function words, ideas no scene shows, or what only this sentence says (a name, a clock time, a date, a number, who did what to whom).
+**When.** Only a concrete thing, action, place or everyday scene gets a picture: a chunk of a `gloss-chunks` card (`image` on the chunk), a line of an `examples` card (`image` on the item), an entry of a `homonyms` card (`image` on the item), a flash card (`image` of `save_cards`), a place or situation (a `scene` card), one word or chunk on its own (a `picture` card), an image block of a `custom` card. **Never** for grammar, function words, ideas no scene shows, or what only this sentence says (a name, a clock time, a date, a number, who did what to whom).
 
 **Find or nominate.**
 - `find_images` looks in the shared library: `query` is a literal English description of the picture you want, `lang` the concept's language, `concept` optional. Use a match only when it truly shows the concept.
@@ -12,9 +12,9 @@ Pictures make the language visual, and every learner shares them: a picture show
 
 **Nominate like this.**
 - `canon`: the generic English concept the picture shows, 1 to 4 words, dictionary form, no names, numbers or words of one sentence: «doctor's practice», «apple», «train platform». The library keeps one picture per canon.
-- `concept`: the language element it teaches, 1 to 8 words in its language («la sala de espera»).
+- `concept`: pure words of `lang` for the language element it teaches, 1 to 8 words, with no glosses or parenthetical labels («la sala de espera»; for a homonym, a distinct phrase in `lang` for that sense such as «de bank in de woonkamer», never «de bank (sofa)»).
 - `title`: one literal English sentence of 8 to 40 words: who, what, where. Generic: no names, clock times, dates or numbers.
-- `prompt`: what to draw, 40 to 200 English words: the scene, each object and where it is, what the people do. Concrete, drawable, generic; no style words.
+- `prompt`: what to draw, 15 to 120 English words: the one subject that `canon` names, how it looks and what it does, and nothing else: a cat is one cat, a doctor is one person in a doctor's coat, a shop is one shop front. Concrete, drawable, generic; no background, no other people or objects; no style words.
 - `text`: only when words in the picture are the lesson: at most 6 words in `lang`, also written in the prompt in double quotes. Leave it out otherwise, so the picture serves every language.
 
 **Results.** `{ "is": "existing" | "accepted", "image": { "id": "i_7", "status": … } }`: put `image.id` in the `image` field where the picture belongs (a chunk, an example line, a flash card, a `scene` or `picture` card). An accepted picture is drawn in the background: a card with its id shows "drawing…" until it is ready, so do not wait for it. `{ "is": "unmet", "unmet": [{ "id", "fix" }] }`: fix each rule it names and nominate again with the same `concept`; at most 4 nominations of one picture.

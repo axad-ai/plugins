@@ -58,7 +58,7 @@ Start from `browse_catalog` with `lang` "nl" and the path `["Inburgering", "A2"]
 - **Schrijven**: the learner writes the task, you fix it with a `correction` card and teach formal and informal with a `register` card; you estimate against what the task asks.
 - **Spreken**: a `dialogue` card for the situations the exam uses, a `shadow` card and `speak` for pronunciation of useful lines; you cannot hear them, so they type what they say.
 - **KNM**: explain the topics with an `explain` card, practise with questions you write (a `quiz` card), and say they are Axad's practice questions.
-- **All parts**: `save_cards` for words and patterns that cost them points; the `daily-review` path to keep them.
+- **All parts**: `save_cards` for words and patterns that cost them points; `show_practice` to keep them.
 
 [references/practice-by-part.md](references/practice-by-part.md) has what to do and what never to do in each.
 
